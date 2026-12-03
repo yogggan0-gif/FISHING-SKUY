@@ -1,0 +1,282 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidPlayerProfile(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 32 &&
+             data.coins is int && data.coins >= 0 &&
+             data.equippedRodId is string && data.equippedRodId.size() >= 1 && data.equippedRodId.size() <= 40 &&
+             data.ownedRodIds is list && data.ownedRodIds.size() >= 1 && data.ownedRodIds.size() <= 20 &&
+             (data.ownedRodIds.size() == 0 || data.ownedRodIds[0] is string) &&
+             data.currentLocationId is string && data.currentLocationId in ['SUWUK', 'SEMPOR', 'WADASLINTANG', 'SUNGAI'] &&
+             data.heaviestCatchKg is number && data.heaviestCatchKg >= 0 &&
+             data.heaviestCatchName is string && data.heaviestCatchName.size() <= 60 &&
+             data.totalCatches is int && data.totalCatches >= 0 &&
+             data.spinTokens is int && data.spinTokens >= 0 &&
+             data.lastSpinEpochMs is int && data.lastSpinEpochMs >= 0 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidCaughtFish(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.speciesId is string && data.speciesId.size() >= 1 && data.speciesId.size() <= 48 &&
+             data.fishName is string && data.fishName.size() >= 1 && data.fishName.size() <= 60 &&
+             data.locationId is string && data.locationId in ['SUWUK', 'SEMPOR', 'WADASLINTANG', 'SUNGAI'] &&
+             data.rarity in ['COMMON', 'UNCOMMON', 'RARE', 'EPIC', 'LEGENDARY', 'MYTHIC', 'SECRET'] &&
+             data.mutation in ['NORMAL', 'ALBINO', 'GOLDEN', 'ELECTRIC', 'ABYSSAL'] &&
+             data.weightKg is number && data.weightKg > 0 &&
+             data.valueCoins is int && data.valueCoins >= 0 &&
+             data.oddsDenominator is int && data.oddsDenominator >= 1 &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    function isValidFishdex(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.speciesId is string && data.speciesId.size() >= 1 && data.speciesId.size() <= 48 &&
+             data.bestWeightKg is number && data.bestWeightKg >= 0 &&
+             data.catchCount is int && data.catchCount >= 1 &&
+             data.mutations is list && data.mutations.size() <= 5 &&
+             (data.mutations.size() == 0 || data.mutations[0] is string) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidRoom(data) {
+      return data.roomCode is string && data.roomCode.size() >= 4 && data.roomCode.size() <= 16 &&
+             data.roomName is string && data.roomName.size() >= 2 && data.roomName.size() <= 40 &&
+             data.hostUid is string && data.hostUid.size() >= 1 && data.hostUid.size() <= 128 &&
+             data.visibility in ['PUBLIC', 'PRIVATE'] &&
+             data.maxPlayers is int && data.maxPlayers == 5 &&
+             data.memberUids is list && data.memberUids.size() <= 5 &&
+             (data.memberUids.size() == 0 || data.memberUids[0] is string) &&
+             data.locationId in ['SUWUK', 'SEMPOR', 'WADASLINTANG', 'SUNGAI'] &&
+             data.weather in ['CERAH', 'MENDUNG', 'HUJAN', 'BADAI', 'MALAM_BERBINTANG'] &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidRoomPlayerState(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 32 &&
+             data.roomMemberUids is list && data.roomMemberUids.size() >= 1 && data.roomMemberUids.size() <= 5 &&
+             (data.roomMemberUids.size() == 0 || data.roomMemberUids[0] is string) &&
+             data.posX is number && data.posX >= -100 && data.posX <= 100 &&
+             data.posZ is number && data.posZ >= -100 && data.posZ <= 100 &&
+             data.yawDeg is number && data.yawDeg >= -360 && data.yawDeg <= 360 &&
+             data.fishingState in ['IDLE', 'CASTING', 'WAITING', 'BITING', 'REELING', 'CAUGHT'] &&
+             data.rodId is string && data.rodId.size() >= 1 && data.rodId.size() <= 40 &&
+             data.locationId in ['SUWUK', 'SEMPOR', 'WADASLINTANG', 'SUNGAI'] &&
+             data.coins is int && data.coins >= 0 &&
+             data.heaviestCatchKg is number && data.heaviestCatchKg >= 0 &&
+             data.heaviestCatchName is string && data.heaviestCatchName.size() <= 60 &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidChatMessage(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.senderName is string && data.senderName.size() >= 1 && data.senderName.size() <= 32 &&
+             data.text is string && data.text.size() >= 1 && data.text.size() <= 200 &&
+             data.roomMemberUids is list && data.roomMemberUids.size() >= 1 && data.roomMemberUids.size() <= 5 &&
+             (data.roomMemberUids.size() == 0 || data.roomMemberUids[0] is string) &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    function isValidAnnouncement(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.playerName is string && data.playerName.size() >= 1 && data.playerName.size() <= 32 &&
+             data.fishName is string && data.fishName.size() >= 1 && data.fishName.size() <= 60 &&
+             data.rarity in ['LEGENDARY', 'MYTHIC', 'SECRET'] &&
+             data.mutation in ['NORMAL', 'ALBINO', 'GOLDEN', 'ELECTRIC', 'ABYSSAL'] &&
+             data.weightKg is number && data.weightKg > 0 &&
+             data.oddsDenominator is int && data.oddsDenominator >= 1 &&
+             data.locationName is string && data.locationName.size() >= 1 && data.locationName.size() <= 40 &&
+             data.scope == 'GLOBAL' &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    // 1. Owner-isolated Player Save Data
+    match /players/{userId} {
+      allow get, list: if isOwner(userId);
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().keys().hasAll(['userId', 'displayName', 'coins', 'equippedRodId', 'ownedRodIds', 'currentLocationId', 'heaviestCatchKg', 'heaviestCatchName', 'totalCatches', 'spinTokens', 'lastSpinEpochMs', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'displayName', 'coins', 'equippedRodId', 'ownedRodIds', 'currentLocationId', 'heaviestCatchKg', 'heaviestCatchName', 'totalCatches', 'spinTokens', 'lastSpinEpochMs', 'createdAt', 'updatedAt']) &&
+                       isValidPlayerProfile(incoming());
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       isValidPlayerProfile(incoming()) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'coins', 'equippedRodId', 'ownedRodIds', 'currentLocationId', 'heaviestCatchKg', 'heaviestCatchName', 'totalCatches', 'spinTokens', 'lastSpinEpochMs', 'updatedAt']);
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /bag/{fishId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+                         isValidId(fishId) &&
+                         incoming().userId == request.auth.uid &&
+                         incoming().keys().hasAll(['userId', 'speciesId', 'fishName', 'locationId', 'rarity', 'mutation', 'weightKg', 'valueCoins', 'oddsDenominator', 'createdAt']) &&
+                         incoming().keys().hasOnly(['userId', 'speciesId', 'fishName', 'locationId', 'rarity', 'mutation', 'weightKg', 'valueCoins', 'oddsDenominator', 'createdAt']) &&
+                         isValidCaughtFish(incoming());
+        allow update: if false;
+        allow delete: if isOwner(userId) && isValidId(fishId);
+      }
+
+      match /fishdex/{speciesId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+                         isValidId(speciesId) &&
+                         incoming().userId == request.auth.uid &&
+                         incoming().keys().hasAll(['userId', 'speciesId', 'bestWeightKg', 'catchCount', 'mutations', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'speciesId', 'bestWeightKg', 'catchCount', 'mutations', 'createdAt', 'updatedAt']) &&
+                         isValidFishdex(incoming());
+        allow update: if isOwner(userId) &&
+                         isValidId(speciesId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().speciesId == existing().speciesId &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidFishdex(incoming()) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['bestWeightKg', 'catchCount', 'mutations', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(speciesId);
+      }
+    }
+
+    // 2. Multiplayer Rooms (Max 5 Players)
+    match /rooms/{roomId} {
+      allow get: if isSignedIn() && isValidId(roomId);
+      allow list: if isSignedIn() && (resource.data.visibility == 'PUBLIC' || request.auth.uid in resource.data.memberUids);
+
+      allow create: if isSignedIn() &&
+                       isValidId(roomId) &&
+                       incoming().hostUid == request.auth.uid &&
+                       incoming().memberUids.size() == 1 &&
+                       request.auth.uid in incoming().memberUids &&
+                       incoming().keys().hasAll(['roomCode', 'roomName', 'hostUid', 'visibility', 'maxPlayers', 'memberUids', 'locationId', 'weather', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['roomCode', 'roomName', 'hostUid', 'visibility', 'maxPlayers', 'memberUids', 'locationId', 'weather', 'createdAt', 'updatedAt']) &&
+                       isValidRoom(incoming());
+
+      allow update: if isSignedIn() &&
+                       isValidId(roomId) &&
+                       isValidRoom(incoming()) &&
+                       incoming().roomCode == existing().roomCode &&
+                       incoming().hostUid == existing().hostUid &&
+                       incoming().visibility == existing().visibility &&
+                       incoming().maxPlayers == existing().maxPlayers &&
+                       incoming().createdAt == existing().createdAt && (
+                         // Action: Join Room (up to 5 members, adding self only)
+                         (
+                           !(request.auth.uid in existing().memberUids) &&
+                           request.auth.uid in incoming().memberUids &&
+                           incoming().memberUids.size() == existing().memberUids.size() + 1 &&
+                           incoming().memberUids.hasAll(existing().memberUids) &&
+                           incoming().diff(existing()).affectedKeys().hasOnly(['memberUids', 'updatedAt'])
+                         ) ||
+                         // Action: Leave Room (removing self only)
+                         (
+                           (request.auth.uid in existing().memberUids) &&
+                           !(request.auth.uid in incoming().memberUids) &&
+                           incoming().memberUids.size() == existing().memberUids.size() - 1 &&
+                           existing().memberUids.hasAll(incoming().memberUids) &&
+                           incoming().diff(existing()).affectedKeys().hasOnly(['memberUids', 'updatedAt'])
+                         ) ||
+                         // Action: Host syncs location or weather
+                         (
+                           existing().hostUid == request.auth.uid &&
+                           incoming().diff(existing()).affectedKeys().hasOnly(['locationId', 'weather', 'updatedAt'])
+                         )
+                       );
+
+      allow delete: if isSignedIn() && isValidId(roomId) && existing().hostUid == request.auth.uid;
+
+      // Real-time 3D Player Avatar State & Leaderboard inside room
+      match /players/{memberId} {
+        allow get: if isSignedIn() && isValidId(roomId) && isValidId(memberId) &&
+                      (request.auth.uid == memberId || request.auth.uid in existing().roomMemberUids);
+        allow list: if isSignedIn() && (request.auth.uid in resource.data.roomMemberUids || resource.data.userId == request.auth.uid);
+
+        allow create: if isOwner(memberId) &&
+                         isValidId(roomId) &&
+                         isValidId(memberId) &&
+                         incoming().userId == request.auth.uid &&
+                         request.auth.uid in incoming().roomMemberUids &&
+                         incoming().keys().hasAll(['userId', 'displayName', 'roomMemberUids', 'posX', 'posZ', 'yawDeg', 'fishingState', 'rodId', 'locationId', 'coins', 'heaviestCatchKg', 'heaviestCatchName', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'displayName', 'roomMemberUids', 'posX', 'posZ', 'yawDeg', 'fishingState', 'rodId', 'locationId', 'coins', 'heaviestCatchKg', 'heaviestCatchName', 'updatedAt']) &&
+                         exists(/databases/$(database)/documents/rooms/$(roomId)) &&
+                         request.auth.uid in get(/databases/$(database)/documents/rooms/$(roomId)).data.memberUids &&
+                         isValidRoomPlayerState(incoming());
+
+        allow update: if isOwner(memberId) &&
+                         isValidId(roomId) &&
+                         isValidId(memberId) &&
+                         incoming().userId == existing().userId &&
+                         isValidRoomPlayerState(incoming()) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'roomMemberUids', 'posX', 'posZ', 'yawDeg', 'fishingState', 'rodId', 'locationId', 'coins', 'heaviestCatchKg', 'heaviestCatchName', 'updatedAt']);
+
+        allow delete: if isOwner(memberId) && isValidId(roomId) && isValidId(memberId);
+      }
+
+      // Room Chat Box Messages
+      match /messages/{messageId} {
+        allow get: if isSignedIn() && isValidId(roomId) && isValidId(messageId) &&
+                      request.auth.uid in existing().roomMemberUids;
+        allow list: if isSignedIn() && request.auth.uid in resource.data.roomMemberUids;
+
+        allow create: if isSignedIn() &&
+                         isValidId(roomId) &&
+                         isValidId(messageId) &&
+                         incoming().userId == request.auth.uid &&
+                         request.auth.uid in incoming().roomMemberUids &&
+                         incoming().keys().hasAll(['userId', 'senderName', 'text', 'roomMemberUids', 'createdAt']) &&
+                         incoming().keys().hasOnly(['userId', 'senderName', 'text', 'roomMemberUids', 'createdAt']) &&
+                         exists(/databases/$(database)/documents/rooms/$(roomId)) &&
+                         request.auth.uid in get(/databases/$(database)/documents/rooms/$(roomId)).data.memberUids &&
+                         isValidChatMessage(incoming());
+
+        allow update, delete: if false;
+      }
+    }
+
+    // 3. Global Server Announcements (Legendary, Mythic, Secret catches)
+    match /announcements/{announcementId} {
+      allow get: if isSignedIn() && isValidId(announcementId);
+      allow list: if isSignedIn() && resource.data.scope == 'GLOBAL';
+
+      allow create: if isSignedIn() &&
+                       isValidId(announcementId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().keys().hasAll(['userId', 'playerName', 'fishName', 'rarity', 'mutation', 'weightKg', 'oddsDenominator', 'locationName', 'scope', 'createdAt']) &&
+                       incoming().keys().hasOnly(['userId', 'playerName', 'fishName', 'rarity', 'mutation', 'weightKg', 'oddsDenominator', 'locationName', 'scope', 'createdAt']) &&
+                       isValidAnnouncement(incoming());
+
+      allow update, delete: if false;
+    }
+  }
+}

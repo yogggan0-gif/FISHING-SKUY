@@ -1,0 +1,515 @@
+package com.example.data
+
+import com.example.model.FishRarity
+import com.example.model.FishSpecies
+import com.example.model.FishingLocation
+import com.example.model.FishingRod
+import com.example.model.SpinSegment
+
+object GameCatalog {
+
+    val speciesList: List<FishSpecies> = listOf(
+        // 1. Pantai Suwuk
+        FishSpecies(
+            id = "suwuk_kembung",
+            name = "Kembung Selatan",
+            location = FishingLocation.SUWUK,
+            rarity = FishRarity.COMMON,
+            oddsDenominator = 3,
+            minWeightKg = 0.25f,
+            maxWeightKg = 0.9f,
+            basePrice = 24,
+            primaryColorHex = 0xFF38BDF8,
+            secondaryColorHex = 0xFFE2E8F0,
+            bodyLength = 0.95f,
+            bodyHeight = 0.38f,
+            bodyWidth = 0.24f,
+            description = "Ikan perenang cepat di pinggiran ombak Pantai Suwuk."
+        ),
+        FishSpecies(
+            id = "suwuk_kakap_batu",
+            name = "Kakap Karang",
+            location = FishingLocation.SUWUK,
+            rarity = FishRarity.UNCOMMON,
+            oddsDenominator = 14,
+            minWeightKg = 1.1f,
+            maxWeightKg = 4.2f,
+            basePrice = 65,
+            primaryColorHex = 0xFFEA580C,
+            secondaryColorHex = 0xFFFED7AA,
+            bodyLength = 1.15f,
+            bodyHeight = 0.56f,
+            bodyWidth = 0.34f,
+            description = "Menghuni celah karang vulkanik di perairan selatan."
+        ),
+        FishSpecies(
+            id = "suwuk_tenggiri",
+            name = "Tenggiri Samudra",
+            location = FishingLocation.SUWUK,
+            rarity = FishRarity.RARE,
+            oddsDenominator = 65,
+            minWeightKg = 3.5f,
+            maxWeightKg = 12.0f,
+            basePrice = 180,
+            primaryColorHex = 0xFF0284C7,
+            secondaryColorHex = 0xFFBAE6FD,
+            bodyLength = 1.55f,
+            bodyHeight = 0.40f,
+            bodyWidth = 0.28f,
+            description = "Predator ramping pemburu arus kuat Samudra Hindia."
+        ),
+        FishSpecies(
+            id = "suwuk_kerapu_macan",
+            name = "Kerapu Macan Suwuk",
+            location = FishingLocation.SUWUK,
+            rarity = FishRarity.EPIC,
+            oddsDenominator = 240,
+            minWeightKg = 6.0f,
+            maxWeightKg = 22.0f,
+            basePrice = 490,
+            primaryColorHex = 0xFF9333EA,
+            secondaryColorHex = 0xFFFDE047,
+            bodyLength = 1.35f,
+            bodyHeight = 0.65f,
+            bodyWidth = 0.44f,
+            description = "Kerapu berbintik tegas yang bersembunyi di dasar karang dalam."
+        ),
+        FishSpecies(
+            id = "suwuk_marlin_biru",
+            name = "Marlin Ombak Selatan",
+            location = FishingLocation.SUWUK,
+            rarity = FishRarity.LEGENDARY,
+            oddsDenominator = 1250,
+            minWeightKg = 28.0f,
+            maxWeightKg = 95.0f,
+            basePrice = 1650,
+            primaryColorHex = 0xFF1D4ED8,
+            secondaryColorHex = 0xFFF59E0B,
+            bodyLength = 2.0f,
+            bodyHeight = 0.54f,
+            bodyWidth = 0.36f,
+            description = "Penguasa ombak selatan dengan moncong tombak tajam."
+        ),
+        FishSpecies(
+            id = "suwuk_naga_kidul",
+            name = "Oarfish Karang Kidul",
+            location = FishingLocation.SUWUK,
+            rarity = FishRarity.SECRET,
+            oddsDenominator = 6400,
+            minWeightKg = 45.0f,
+            maxWeightKg = 160.0f,
+            basePrice = 5800,
+            primaryColorHex = 0xFF14B8A6,
+            secondaryColorHex = 0xFFF43F5E,
+            bodyLength = 2.35f,
+            bodyHeight = 0.45f,
+            bodyWidth = 0.26f,
+            description = "Makhluk laut dalam berkilau perak yang muncul saat badai."
+        ),
+
+        // 2. Waduk Sempor
+        FishSpecies(
+            id = "sempor_nila",
+            name = "Nila Bukit Sempor",
+            location = FishingLocation.SEMPOR,
+            rarity = FishRarity.COMMON,
+            oddsDenominator = 3,
+            minWeightKg = 0.3f,
+            maxWeightKg = 1.4f,
+            basePrice = 22,
+            primaryColorHex = 0xFF64748B,
+            secondaryColorHex = 0xFFCBD5E1,
+            bodyLength = 0.92f,
+            bodyHeight = 0.52f,
+            bodyWidth = 0.28f,
+            description = "Ikan air tawar yang ramai berenang di tepian waduk."
+        ),
+        FishSpecies(
+            id = "sempor_mujaer",
+            name = "Mujair Hijau",
+            location = FishingLocation.SEMPOR,
+            rarity = FishRarity.UNCOMMON,
+            oddsDenominator = 12,
+            minWeightKg = 0.6f,
+            maxWeightKg = 2.1f,
+            basePrice = 58,
+            primaryColorHex = 0xFF16A34A,
+            secondaryColorHex = 0xFFBBF7D0,
+            bodyLength = 0.98f,
+            bodyHeight = 0.55f,
+            bodyWidth = 0.30f,
+            description = "Ikan lincah berwarna zaitun di dekat dermaga kayu Sempor."
+        ),
+        FishSpecies(
+            id = "sempor_patin",
+            name = "Patin Waduk",
+            location = FishingLocation.SEMPOR,
+            rarity = FishRarity.RARE,
+            oddsDenominator = 55,
+            minWeightKg = 2.5f,
+            maxWeightKg = 11.5f,
+            basePrice = 165,
+            primaryColorHex = 0xFF334155,
+            secondaryColorHex = 0xFFF8FAFC,
+            bodyLength = 1.42f,
+            bodyHeight = 0.46f,
+            bodyWidth = 0.34f,
+            description = "Berenang tenang di kedalaman tengah Waduk Sempor."
+        ),
+        FishSpecies(
+            id = "sempor_lele",
+            name = "Lele Sempor",
+            location = FishingLocation.SEMPOR,
+            rarity = FishRarity.EPIC,
+            oddsDenominator = 570,
+            minWeightKg = 4.2f,
+            maxWeightKg = 19.0f,
+            basePrice = 720,
+            primaryColorHex = 0xFF4C1D95,
+            secondaryColorHex = 0xFFA78BFA,
+            bodyLength = 1.50f,
+            bodyHeight = 0.42f,
+            bodyWidth = 0.40f,
+            description = "Lele raksasa legendaris penunggu dasar lumpur Waduk Sempor."
+        ),
+        FishSpecies(
+            id = "sempor_mas_kencana",
+            name = "Ikan Mas Kencana",
+            location = FishingLocation.SEMPOR,
+            rarity = FishRarity.LEGENDARY,
+            oddsDenominator = 1100,
+            minWeightKg = 8.0f,
+            maxWeightKg = 28.0f,
+            basePrice = 1520,
+            primaryColorHex = 0xFFF59E0B,
+            secondaryColorHex = 0xFFFEF08A,
+            bodyLength = 1.32f,
+            bodyHeight = 0.62f,
+            bodyWidth = 0.42f,
+            description = "Ikan mas berkilau keemasan yang hanya muncul pada saat tertentu."
+        ),
+        FishSpecies(
+            id = "sempor_arowana_rimba",
+            name = "Arwana Lembah Sempor",
+            location = FishingLocation.SEMPOR,
+            rarity = FishRarity.MYTHIC,
+            oddsDenominator = 3800,
+            minWeightKg = 12.0f,
+            maxWeightKg = 38.0f,
+            basePrice = 3900,
+            primaryColorHex = 0xFFEC4899,
+            secondaryColorHex = 0xFFFDE047,
+            bodyLength = 1.85f,
+            bodyHeight = 0.48f,
+            bodyWidth = 0.28f,
+            description = "Sisik merah muda keemasan yang berkilau di permukaan tenang."
+        ),
+
+        // 3. Wadaslintang
+        FishSpecies(
+            id = "wadas_wader",
+            name = "Wader Bendungan",
+            location = FishingLocation.WADASLINTANG,
+            rarity = FishRarity.COMMON,
+            oddsDenominator = 3,
+            minWeightKg = 0.15f,
+            maxWeightKg = 0.65f,
+            basePrice = 26,
+            primaryColorHex = 0xFF94A3B8,
+            secondaryColorHex = 0xFFF1F5F9,
+            bodyLength = 0.80f,
+            bodyHeight = 0.34f,
+            bodyWidth = 0.22f,
+            description = "Bergerombol di sekitar dinding beton bendungan Wadaslintang."
+        ),
+        FishSpecies(
+            id = "wadas_tawes",
+            name = "Tawes Tebing",
+            location = FishingLocation.WADASLINTANG,
+            rarity = FishRarity.UNCOMMON,
+            oddsDenominator = 16,
+            minWeightKg = 0.9f,
+            maxWeightKg = 3.2f,
+            basePrice = 70,
+            primaryColorHex = 0xFF10B981,
+            secondaryColorHex = 0xFFE2E8F0,
+            bodyLength = 1.05f,
+            bodyHeight = 0.54f,
+            bodyWidth = 0.30f,
+            description = "Ikan bersisik perak yang menyukai air dingin berbatu."
+        ),
+        FishSpecies(
+            id = "wadas_hampala",
+            name = "Hampala Wadas",
+            location = FishingLocation.WADASLINTANG,
+            rarity = FishRarity.RARE,
+            oddsDenominator = 72,
+            minWeightKg = 2.0f,
+            maxWeightKg = 8.4f,
+            basePrice = 210,
+            primaryColorHex = 0xFF2563EB,
+            secondaryColorHex = 0xFFEF4444,
+            bodyLength = 1.30f,
+            bodyHeight = 0.48f,
+            bodyWidth = 0.32f,
+            description = "Petarung tangguh dengan garis hitam di ekornya."
+        ),
+        FishSpecies(
+            id = "wadas_gabus_batu",
+            name = "Toman Batu Dalam",
+            location = FishingLocation.WADASLINTANG,
+            rarity = FishRarity.EPIC,
+            oddsDenominator = 310,
+            minWeightKg = 7.5f,
+            maxWeightKg = 26.0f,
+            basePrice = 560,
+            primaryColorHex = 0xFF6D28D9,
+            secondaryColorHex = 0xFF38BDF8,
+            bodyLength = 1.65f,
+            bodyHeight = 0.46f,
+            bodyWidth = 0.38f,
+            description = "Pemburu bertenaga besar di dasar jurang air bendungan."
+        ),
+        FishSpecies(
+            id = "wadas_belida_raksasa",
+            name = "Belida Perak Tua",
+            location = FishingLocation.WADASLINTANG,
+            rarity = FishRarity.LEGENDARY,
+            oddsDenominator = 1480,
+            minWeightKg = 18.0f,
+            maxWeightKg = 54.0f,
+            basePrice = 1880,
+            primaryColorHex = 0xFFD97706,
+            secondaryColorHex = 0xFFF8FAFC,
+            bodyLength = 1.90f,
+            bodyHeight = 0.66f,
+            bodyWidth = 0.26f,
+            description = "Ikan pipih purba berhias bintik perak di perairan dalam."
+        ),
+        FishSpecies(
+            id = "wadas_leviathan_palung",
+            name = "Penunggu Palung Wadas",
+            location = FishingLocation.WADASLINTANG,
+            rarity = FishRarity.SECRET,
+            oddsDenominator = 7200,
+            minWeightKg = 60.0f,
+            maxWeightKg = 195.0f,
+            basePrice = 6500,
+            primaryColorHex = 0xFF0F766E,
+            secondaryColorHex = 0xFF5EEAD4,
+            bodyLength = 2.40f,
+            bodyHeight = 0.62f,
+            bodyWidth = 0.46f,
+            description = "Spesies misterius dasar bendungan yang hanya terlihat malam atau badai."
+        ),
+
+        // 4. Sungai Serayu
+        FishSpecies(
+            id = "sungai_uceng",
+            name = "Uceng Arus Deras",
+            location = FishingLocation.SUNGAI,
+            rarity = FishRarity.COMMON,
+            oddsDenominator = 3,
+            minWeightKg = 0.1f,
+            maxWeightKg = 0.45f,
+            basePrice = 25,
+            primaryColorHex = 0xFF78716C,
+            secondaryColorHex = 0xFFFDE68A,
+            bodyLength = 0.84f,
+            bodyHeight = 0.30f,
+            bodyWidth = 0.22f,
+            description = "Ikan kecil lincah yang bermain di antara batu sungai."
+        ),
+        FishSpecies(
+            id = "sungai_baung",
+            name = "Baung Sungai",
+            location = FishingLocation.SUNGAI,
+            rarity = FishRarity.UNCOMMON,
+            oddsDenominator = 15,
+            minWeightKg = 0.8f,
+            maxWeightKg = 3.5f,
+            basePrice = 68,
+            primaryColorHex = 0xFF15803D,
+            secondaryColorHex = 0xFFFACC15,
+            bodyLength = 1.18f,
+            bodyHeight = 0.42f,
+            bodyWidth = 0.34f,
+            description = "Aktif berburu di lubuk sungai yang teduh oleh pepohonan."
+        ),
+        FishSpecies(
+            id = "sungai_mahseer",
+            name = "Sengkaring Arus",
+            location = FishingLocation.SUNGAI,
+            rarity = FishRarity.RARE,
+            oddsDenominator = 80,
+            minWeightKg = 3.0f,
+            maxWeightKg = 14.0f,
+            basePrice = 230,
+            primaryColorHex = 0xFF0EA5E9,
+            secondaryColorHex = 0xFFFDBA74,
+            bodyLength = 1.44f,
+            bodyHeight = 0.50f,
+            bodyWidth = 0.34f,
+            description = "Sisik berkilau tembaga yang kuat melawan arus sungai."
+        ),
+        FishSpecies(
+            id = "sungai_sidat",
+            name = "Sidat Kembang Serayu",
+            location = FishingLocation.SUNGAI,
+            rarity = FishRarity.EPIC,
+            oddsDenominator = 290,
+            minWeightKg = 5.0f,
+            maxWeightKg = 18.0f,
+            basePrice = 540,
+            primaryColorHex = 0xFF7E22CE,
+            secondaryColorHex = 0xFFCBD5E1,
+            bodyLength = 1.88f,
+            bodyHeight = 0.32f,
+            bodyWidth = 0.30f,
+            description = "Belut sungai berotot besar yang keluar saat hujan turun."
+        ),
+        FishSpecies(
+            id = "sungai_tapah",
+            name = "Tapah Raja Sungai",
+            location = FishingLocation.SUNGAI,
+            rarity = FishRarity.LEGENDARY,
+            oddsDenominator = 1350,
+            minWeightKg = 22.0f,
+            maxWeightKg = 74.0f,
+            basePrice = 1740,
+            primaryColorHex = 0xFFB45309,
+            secondaryColorHex = 0xFFFDE047,
+            bodyLength = 1.98f,
+            bodyHeight = 0.52f,
+            bodyWidth = 0.42f,
+            description = "Predator puncak sungai tropis dengan tarikan bertenaga."
+        ),
+        FishSpecies(
+            id = "sungai_pari_air_tawar",
+            name = "Pari Sungai Nusantara",
+            location = FishingLocation.SUNGAI,
+            rarity = FishRarity.MYTHIC,
+            oddsDenominator = 4200,
+            minWeightKg = 32.0f,
+            maxWeightKg = 110.0f,
+            basePrice = 4400,
+            primaryColorHex = 0xFFDB2777,
+            secondaryColorHex = 0xFF38BDF8,
+            bodyLength = 1.75f,
+            bodyHeight = 0.28f,
+            bodyWidth = 0.95f,
+            description = "Pari air tawar langka penghuni palung arus sedang."
+        )
+    )
+
+    val rodsList: List<FishingRod> = listOf(
+        FishingRod(
+            id = "rod_bambu",
+            name = "Joran Bambu Desa",
+            rarity = FishRarity.COMMON,
+            priceCoins = 0,
+            luckMultiplier = 1.0f,
+            stabilityBonus = 0.0f,
+            primaryColorHex = 0xFFA16207,
+            accentColorHex = 0xFFEAB308,
+            description = "Joran bambu ringan bawaan pemula."
+        ),
+        FishingRod(
+            id = "rod_serat_hijau",
+            name = "Joran Serat Sempor",
+            rarity = FishRarity.UNCOMMON,
+            priceCoins = 320,
+            luckMultiplier = 1.35f,
+            stabilityBonus = 0.08f,
+            primaryColorHex = 0xFF15803D,
+            accentColorHex = 0xFF4ADE80,
+            description = "Lentur dan stabil untuk perairan waduk maupun sungai."
+        ),
+        FishingRod(
+            id = "rod_karbon_biru",
+            name = "Joran Karbon Karang",
+            rarity = FishRarity.RARE,
+            priceCoins = 950,
+            luckMultiplier = 1.80f,
+            stabilityBonus = 0.16f,
+            primaryColorHex = 0xFF1D4ED8,
+            accentColorHex = 0xFF38BDF8,
+            description = "Rangka karbon kuat untuk menahan tarikan ikan predator."
+        ),
+        FishingRod(
+            id = "rod_violet_badai",
+            name = "Joran Badai Wadas",
+            rarity = FishRarity.EPIC,
+            priceCoins = 2600,
+            luckMultiplier = 2.45f,
+            stabilityBonus = 0.24f,
+            primaryColorHex = 0xFF7E22CE,
+            accentColorHex = 0xFFC084FC,
+            description = "Meningkatkan peluang ikan langka saat cuaca mendung dan hujan."
+        ),
+        FishingRod(
+            id = "rod_emas_nusantara",
+            name = "Joran Kencana Agung",
+            rarity = FishRarity.LEGENDARY,
+            priceCoins = 6800,
+            luckMultiplier = 3.40f,
+            stabilityBonus = 0.34f,
+            primaryColorHex = 0xFFD97706,
+            accentColorHex = 0xFFFDE047,
+            description = "Joran berlapis emas dengan daya tarik Legendary tinggi."
+        ),
+        FishingRod(
+            id = "rod_trisula_mythic",
+            name = "Trisula Samudra",
+            rarity = FishRarity.MYTHIC,
+            priceCoins = 16000,
+            luckMultiplier = 4.80f,
+            stabilityBonus = 0.45f,
+            primaryColorHex = 0xFFBE185D,
+            accentColorHex = 0xFFF472B6,
+            description = "Joran puncak toko untuk memburu ikan Mythic dan Secret."
+        ),
+        FishingRod(
+            id = "rod_gacha_petir",
+            name = "Joran Kilat Eksklusif",
+            rarity = FishRarity.LEGENDARY,
+            priceCoins = 0,
+            luckMultiplier = 3.85f,
+            stabilityBonus = 0.38f,
+            gachaExclusive = true,
+            primaryColorHex = 0xFF0891B2,
+            accentColorHex = 0xFF67E8F9,
+            description = "Eksklusif Gacha & Spin. Menarik mutasi Electric lebih sering."
+        ),
+        FishingRod(
+            id = "rod_gacha_abyss",
+            name = "Tongkat Palung Abyssal",
+            rarity = FishRarity.MYTHIC,
+            priceCoins = 0,
+            luckMultiplier = 5.40f,
+            stabilityBonus = 0.50f,
+            gachaExclusive = true,
+            primaryColorHex = 0xFF312E81,
+            accentColorHex = 0xFF2DD4BF,
+            description = "Relik eksklusif Gacha dengan Luck tertinggi di Nusantara."
+        )
+    )
+
+    val spinSegments: List<SpinSegment> = listOf(
+        SpinSegment("seg_1", "120 Koin", FishRarity.COMMON, rewardCoins = 120, weight = 30, colorHex = 0xFF475569),
+        SpinSegment("seg_2", "1 Token Gacha", FishRarity.UNCOMMON, rewardSpinTokens = 2, weight = 22, colorHex = 0xFF16A34A),
+        SpinSegment("seg_3", "450 Koin", FishRarity.RARE, rewardCoins = 450, weight = 18, colorHex = 0xFF2563EB),
+        SpinSegment("seg_4", "1.200 Koin", FishRarity.EPIC, rewardCoins = 1200, weight = 12, colorHex = 0xFF9333EA),
+        SpinSegment("seg_5", "Joran Kilat", FishRarity.LEGENDARY, rewardRodId = "rod_gacha_petir", weight = 5, colorHex = 0xFFD97706),
+        SpinSegment("seg_6", "Tongkat Abyss", FishRarity.MYTHIC, rewardRodId = "rod_gacha_abyss", weight = 2, colorHex = 0xFFDB2777)
+    )
+
+    fun speciesByLocation(location: FishingLocation): List<FishSpecies> =
+        speciesList.filter { it.location == location }
+
+    fun findSpecies(id: String): FishSpecies? =
+        speciesList.firstOrNull { it.id == id }
+
+    fun findRod(id: String): FishingRod =
+        rodsList.firstOrNull { it.id == id } ?: rodsList.first()
+}

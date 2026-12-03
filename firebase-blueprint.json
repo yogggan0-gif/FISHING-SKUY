@@ -1,0 +1,158 @@
+{
+  "entities": {
+    "PlayerProfile": {
+      "title": "PlayerProfile",
+      "description": "Private player save data synced to Firestore on catch, transaction, or location change.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "Player display name without emojis." },
+        "coins": { "type": "integer", "description": "Current coin balance." },
+        "equippedRodId": { "type": "string", "description": "Currently equipped rod ID." },
+        "ownedRodIds": { "type": "array", "description": "Owned rod IDs (bounded max 20)." },
+        "currentLocationId": { "type": "string", "description": "Active 3D fishing location ID." },
+        "heaviestCatchKg": { "type": "number", "description": "Heaviest fish caught in kg." },
+        "heaviestCatchName": { "type": "string", "description": "Name of heaviest fish caught." },
+        "totalCatches": { "type": "integer", "description": "Total fish caught count." },
+        "spinTokens": { "type": "integer", "description": "Available spin wheel tokens." },
+        "lastSpinEpochMs": { "type": "integer", "description": "Timestamp of last free spin." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "displayName", "coins", "equippedRodId", "ownedRodIds", "currentLocationId", "heaviestCatchKg", "heaviestCatchName", "totalCatches", "spinTokens", "lastSpinEpochMs", "createdAt", "updatedAt"]
+    },
+    "CaughtFishDoc": {
+      "title": "CaughtFishDoc",
+      "description": "Caught fish stored in the player's bag subcollection.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "speciesId": { "type": "string" },
+        "fishName": { "type": "string" },
+        "locationId": { "type": "string" },
+        "rarity": { "type": "string", "enum": ["COMMON", "UNCOMMON", "RARE", "EPIC", "LEGENDARY", "MYTHIC", "SECRET"] },
+        "mutation": { "type": "string", "enum": ["NORMAL", "ALBINO", "GOLDEN", "ELECTRIC", "ABYSSAL"] },
+        "weightKg": { "type": "number" },
+        "valueCoins": { "type": "integer" },
+        "oddsDenominator": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "speciesId", "fishName", "locationId", "rarity", "mutation", "weightKg", "valueCoins", "oddsDenominator", "createdAt"]
+    },
+    "FishdexDoc": {
+      "title": "FishdexDoc",
+      "description": "Fishdex discovery record per species.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "speciesId": { "type": "string" },
+        "bestWeightKg": { "type": "number" },
+        "catchCount": { "type": "integer" },
+        "mutations": { "type": "array", "description": "Discovered mutation names (max 5)." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "speciesId", "bestWeightKg", "catchCount", "mutations", "createdAt", "updatedAt"]
+    },
+    "MultiplayerRoom": {
+      "title": "MultiplayerRoom",
+      "description": "Public or private multiplayer room supporting up to 5 concurrent anglers.",
+      "type": "object",
+      "properties": {
+        "roomCode": { "type": "string" },
+        "roomName": { "type": "string" },
+        "hostUid": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "PRIVATE"] },
+        "maxPlayers": { "type": "integer" },
+        "memberUids": { "type": "array", "description": "Up to 5 member UIDs." },
+        "locationId": { "type": "string" },
+        "weather": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomCode", "roomName", "hostUid", "visibility", "maxPlayers", "memberUids", "locationId", "weather", "createdAt", "updatedAt"]
+    },
+    "RoomPlayerState": {
+      "title": "RoomPlayerState",
+      "description": "Real-time 3D avatar coordinates, fishing state, and leaderboard stats for a room member.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "roomMemberUids": { "type": "array" },
+        "posX": { "type": "number" },
+        "posZ": { "type": "number" },
+        "yawDeg": { "type": "number" },
+        "fishingState": { "type": "string" },
+        "rodId": { "type": "string" },
+        "locationId": { "type": "string" },
+        "coins": { "type": "integer" },
+        "heaviestCatchKg": { "type": "number" },
+        "heaviestCatchName": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "roomMemberUids", "posX", "posZ", "yawDeg", "fishingState", "rodId", "locationId", "coins", "heaviestCatchKg", "heaviestCatchName", "updatedAt"]
+    },
+    "RoomChatMessage": {
+      "title": "RoomChatMessage",
+      "description": "Filtered text-only chat message inside a multiplayer room.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "text": { "type": "string" },
+        "roomMemberUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "senderName", "text", "roomMemberUids", "createdAt"]
+    },
+    "GlobalAnnouncement": {
+      "title": "GlobalAnnouncement",
+      "description": "Server-wide catch banner triggered for Legendary, Mythic, or Secret catches.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "playerName": { "type": "string" },
+        "fishName": { "type": "string" },
+        "rarity": { "type": "string", "enum": ["LEGENDARY", "MYTHIC", "SECRET"] },
+        "mutation": { "type": "string", "enum": ["NORMAL", "ALBINO", "GOLDEN", "ELECTRIC", "ABYSSAL"] },
+        "weightKg": { "type": "number" },
+        "oddsDenominator": { "type": "integer" },
+        "locationName": { "type": "string" },
+        "scope": { "type": "string", "enum": ["GLOBAL"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "playerName", "fishName", "rarity", "mutation", "weightKg", "oddsDenominator", "locationName", "scope", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/players/{userId}": {
+      "schema": { "$ref": "#/entities/PlayerProfile" },
+      "description": "Owner-isolated player save profile."
+    },
+    "/players/{userId}/bag/{fishId}": {
+      "schema": { "$ref": "#/entities/CaughtFishDoc" },
+      "description": "Owner-isolated caught fish bag subcollection."
+    },
+    "/players/{userId}/fishdex/{speciesId}": {
+      "schema": { "$ref": "#/entities/FishdexDoc" },
+      "description": "Owner-isolated Fishdex progress subcollection."
+    },
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/MultiplayerRoom" },
+      "description": "5-player public/private multiplayer rooms."
+    },
+    "/rooms/{roomId}/players/{memberId}": {
+      "schema": { "$ref": "#/entities/RoomPlayerState" },
+      "description": "Real-time 3D avatar and leaderboard state per room member."
+    },
+    "/rooms/{roomId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/RoomChatMessage" },
+      "description": "Filtered room chat messages."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/GlobalAnnouncement" },
+      "description": "Global server announcements for Legendary+ catches."
+    }
+  }
+}

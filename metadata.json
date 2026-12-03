@@ -1,0 +1,6 @@
+{
+  "name": "Mancing 3D",
+  "description": "Game memancing 3D stylized low-poly dengan mode offline dan multiplayer 5 pemain, cuaca dinamis, mutasi ikan, Fishdex, toko, gacha, dan roda putar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
